@@ -75,7 +75,7 @@
 
 ![LEP 3 Consolidated Dashboard](/home/sattikm/.gemini/antigravity/brain/098305eb-79cf-49c1-86d9-13e198e4a676/lep3_executive_sales_forecast_consolidated.png)
 
-### 📖 Story (CAR Framework — First-Person BA Perspective)
+### 📖 Story
 - **Challenge:** CEO **Natalie Mounier** needed a quarterly Board of Directors executive view covering state profitability, category/sub-category margin balance, forward monthly revenue forecasting, multi-region head-to-head benchmarking, and global demographic context.
 - **Action:** Consolidated 3 executive & forecasting workbooks into `LEP3_Executive_Sales_Forecast_Consolidated.twbx` (12 sheets, **3 Dark-Slate Dashboards**):
   1. **Page 1 (`LEP 3 - Executive Sales & Forecasting`):** State Profit map, `Region and State analysis` (`Sales`, `Profit`, `Profit Ratio`), `Sales and Profit by Subcategory` dual-axis view, `Monthly Sales trend (R^2 & p value)` (`auto-season` forecast with `95%` confidence band + average reference line), and `Sales by Sub-Category (Grouping, set, alias)`, connected via interactive `Action_Exec_Highlight` brushing.
