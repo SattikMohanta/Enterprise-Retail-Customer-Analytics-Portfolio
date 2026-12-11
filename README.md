@@ -1,7 +1,7 @@
 # 📊 Enterprise Retail & Customer Analytics Portfolio — Consolidated Tableau Suite
 
 > **Role:** Associate Business Analyst / Insight Analyst  
-> **Architecture:** 11 Source Tableau Workbooks → **4 Verified Consolidated `.twbx` Suites** + **Flagship Regional Scorecard (`Repo 0`)**  
+> **Architecture:** 11 Source Tableau Workbooks → **4 Verified Consolidated `.twbx` Suites**  
 > **Zero-Error Guarantee:** Every consolidated `.twbx` passes strict ZIP integrity, Tableau 18.1 XML schema (`D2E8DA72`-free), `ns0:` namespace hygiene, parent-child corpus validation, and edge-to-edge `layout-flow` (`sizing-mode="automatic"`) checks.
 
 ---
@@ -105,10 +105,46 @@
 
 ---
 
-## ✅ End-to-End Verification Checklist
+## 
+**LEP 1 — Product Pricing, Dynamic Explorer & Cross-DB Blend**
 
-All 4 newly consolidated `.twbx` packages passed automated verification after their final build:
-- `zipfile.testzip() is None` (valid ZIP archives, all embedded `.hyper` extract paths verified inside archive)
-- `b"ns0:" not in twb_bytes` (clean `user` XML namespace registration)
-- `0` XML schema / style-rule / zone-child-order / view-child-order / parent-child corpus issues
-- `missing_win=set()`, `extra_win=set()` (every worksheet and dashboard tab registered cleanly in `<windows>`)
+Workbook: LEP1_Product_Pricing_Dynamic_Consolidated.twbx (8 sheets • 2 dashboards • 7 .hyper extracts)
+Snapshot: lep1_product_pricing_consolidated.png
+Sources Consolidated: Product Analysis & Customer Analysis (Multi-Sheet Lab).twbx (Product sheets) + Sub Category Analysis.twbx (deduplicated) + Dynamic Dimension & Measures.twbx + Standalone Module--Cross-DB Data Blending (Complements Pricing).twbx
+
+Fixes Applied: 
+
+Fixed [States with 100+ Customers] Set from level="[Customer Name]" + COUNT([Category]) >= 100 → level="[State]" + COUNTD([Customer Name]) >= 100 so Sales Goal accurately splits Developing vs. Emerging States.
+
+Added <reference-line formula="median"> on both Sales and Profit axes of Scatter plot.
+
+Added [Avg Vendor Item Price] = AVG([V_Item_Price]) to Vendor Item Price Blend while preserving <datasource-relationships> across the 11 blended categories.
+
+**LEP 2 — Customer Economics, Return-Risk Audit & Parameter Benchmarking**
+
+Workbook: LEP2_Customer_Returns_Benchmarking_Consolidated.twbx (16 sheets • 2 dashboards • 5 .hyper extracts)
+Snapshot: lep2_customer_returns_consolidated.png
+Sources Consolidated: Regional Returns & Manager Audit.twbx (Item Price by Category.twbx) + Product Analysis & Customer Analysis (Histogram, PRODUCTS RETURNED) + Sales Dashboard (Forecasting) + (Sets).twbx (FILTER) + Customer Analysis (Regional Benchmarking).twbx (Comparison of Region Based on Sales..twbx)
+
+Fixes Applied: 
+
+Wired [Region] = [Parameters].[Primary Region] and [Region] = [Parameters].[Secondary Region] condition filters across all 10 regional benchmarking sheets (Sheet 1..Sheet 5 (2)), eliminating static hardcoded "Central" / "East" locks.
+Renamed Sheet 1 → Returns & Profit by Manager, Sheet 2 → Manager Audit Breakdown, and removed empty Sheet 3.
+Converted the rigid 1366×768 fixed layout to responsive layout-flow (sizing-mode="automatic"), paired with verified Return Data.csv counts (296 returned Order IDs: 53 in 2014 → 61 in 2015 → 77 in 2016 → 105 in 2017).
+
+**LEP 3 — Executive Sales Command Center, Forecasting & Dual-Region Scorecard**
+
+- Workbook: LEP3_Executive_Sales_Forecast_Consolidated.twbx (12 sheets • 3 dashboards • 4 .hyper extracts)
+Snapshot: lep3_executive_sales_forecast_consolidated.png
+- Sources Consolidated: Sales Dashboard (Core Match) + Bonus Clustering Lab.twbx (Dashboard Sales.twbx) + Sales Dashboard (Forecasting) + (Sets).twbx (Monthly Sales trend.twbx) + Customer Analysis (Dual-Region Executive View).twbx (Simplilearn sales project type 2.twbx)
+Fixes Applied: 
+Fixed Profit by State map color/size encoding by replacing the distorting cumulative running sum ([cum:sum:Profit:qk]) with true state net profit ([sum:Profit:qk], orange_blue_diverging_10_0).
+Renamed Qtr wise Sales -primary region (2) → Qtr wise Sales - Secondary Region, added interactive Action_Exec_Highlight brushing on Page 1, and isolated World_Indicators K-Means clustering onto dedicated Page 3.
+
+**Standalone Module — Chicago 6-Month Store Pantry Scorecard & Portfolio Map**
+Workbook: Chicago_6M_Retail_Polished.twbx (8 sheets • 2 dashboards • 1 .hyper extract)
+Snapshot: chicago_6m_portfolio_consolidated.png
+
+
+
+
