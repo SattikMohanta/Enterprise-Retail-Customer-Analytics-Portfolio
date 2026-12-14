@@ -18,16 +18,20 @@
 
 ---
 
-## 🎯 Hub 1 (LEP 1): Product Pricing, Dynamic Parameter Explorer & Cross-DB Blend
+## 🎯 Hub 1 (LEP 1): 📦 Product Pricing, Margin Mix & Cross-DB Costing (Product Studio + Dynamic Explorer)
 
-![LEP 1 Consolidated Dashboard](/home/sattikm/.gemini/antigravity/brain/098305eb-79cf-49c1-86d9-13e198e4a676/lep1_product_pricing_consolidated.png)
-
-### 📖 Story (CAR Framework — First-Person BA Perspective)
+### 📖 Story
 - **Challenge:** Head of Product Management **Mike Goodman** needed to verify whether product SKUs across Categories and Sub-Categories were priced to balance revenue scale with sustainable `Profit Ratio`, while supporting interactive dimension/measure switching and unified pricing visibility across disconnected MS Access vendor tables and Excel customer sheets.
 - **Action:** I consolidated 4 overlapping workbooks into `LEP1_Product_Pricing_Dynamic_Consolidated.twbx` (8 sheets, **2 Dark-Slate Dashboards**):
   1. **Page 1 (`LEP 1 - Product Pricing & Mix Studio`):** Combines `Scatter plot` (`SUM(Sales)` vs. `SUM(Profit)` across `Region`/`State` with `Product Name` SKU detail and `Category` color), `SUB CAT ANALYSIS` (`Region` × `Year` × `Sub-Category` matrix), `TOP & BOTTOM` (`Top 2 Sub-Category (group)` ∪ `Bottom 2 Sub-Category (group)` combined Set `[Set 1]`), and `US SALES PIE`.
   2. **Page 2 (`LEP 1B - Dynamic Explorer & Cross-DB Blend`):** Combines `Dynamic Dimension & Measures` (parameter controls `1..3` for Dimension & Measure), `Sales by Month and Category`, `Developing and the Emerging States`, and `Vendor Item Price Blend` (blending `CUSTOMER ANALYSIS.xlsx` `[CATEGORY$]` with `Sales_inventory_analysis.accdb` `[Category] ⋈ [Vendor_fact]` on `CATEGORY_NAME` across 11 verified categories: *Laptops, Cell Phones & Accessories, Cameras, Tablets, Condiments, Sauces and Spices, Beverages, Snacks & Cookies, Produce, Fresh Food, Women, Men*).
 - **Result:** Replaced fragmented labs and redundant extracts (`Sub Category Analysis.twbx` absorbed with 0 redundant hypers) with a single cohesive product pricing workbench.
+
+**Q&&A**
+1. Where should leadership set higher regional sales targets, and what drives the gap? (East $678,781 vs. Central $501,240 — a +$177,541 / +35.4% lead driven by +22.6% order volume and +13.3% higher AOV $484 vs. $427.)
+2. Which U.S. states generate true net profit vs. hidden losses? (Answered once cumulative running profit distortion is fixed to true state SUM(Profit).)
+3. How concentrated is regional revenue across top product lines? (Top 4 sub-categories drive 49.3% of East sales and 52.0% of Central sales—showing high concentration risk.)
+4. What is our projected monthly revenue trajectory with 95% confidence bounds, and where do Q4 peaks inflate growth assumptions?
 
 ### 🛠️ Engineering Fixes & QA Upgrades in `LEP1_Product_Pricing_Dynamic_Consolidated.twbx`
 | Issue in Original Files | Technical Fix Implemented | Business Impact |
@@ -42,18 +46,23 @@
 
 > ⬅️ **Cross-Link:** Inspect how Bottom-2 sub-categories perform regionally in [Repo 0 (`East` vs. `Central`)](./README.md), or audit customer return drag in [Hub 2 (LEP 2)](#-hub-2-lep-2--customer-economics-return-risk-audit--parameter-benchmarking).
 
+
 ---
 
-## 👥 Hub 2 (LEP 2): Customer Economics, Return-Risk Audit & Parameter Benchmarking
+## 👥 Hub 2 (LEP 2): 👥 Customer Retention, Return Risk & Store Ops (Customer & Return Audit + Chicago 6M)
 
-![LEP 2 Consolidated Dashboard](/home/sattikm/.gemini/antigravity/brain/098305eb-79cf-49c1-86d9-13e198e4a676/lep2_customer_returns_consolidated.png)
-
-### 📖 Story (CAR Framework — First-Person BA Perspective)
 - **Challenge:** The **Head of Sales** needed to understand customer purchase frequency, isolate repeat high-return customers, trace return volume to State & Regional Managers, and dynamically benchmark any two geographic regions side-by-side without manually editing filters.
 - **Action:** I built `LEP2_Customer_Returns_Benchmarking_Consolidated.twbx` (16 sheets, **2 Dark-Slate Dashboards**):
   1. **Page 1 (`LEP 2 - Customer Retention & Return-Risk Audit`):** Unifies `Histogram` (`{ FIXED [Customer Name]: COUNTD([Order ID]) }` and `Cust Rank = INDEX()`), `PRODUCTS RETURNED` (`COUNTD([Order ID (Returns)]) >= COUNTD([Order ID])/2`), `Returns & Profit by Manager`, and `Manager Audit Breakdown` (joined `Orders` + `People` + `Returns`).
   2. **Page 2 (`LEP 2B - Parameter-Driven Regional Benchmarking`):** Upgrades the 10-sheet regional benchmarking template (`Sheet 1..5(2)`) to responsive `sizing-mode="automatic"` layout-flow with live parameter filtering.
 - **Result:** Paired verified return escalation evidence from **`Return Data.csv` (`296` distinct returned `Order ID`s rising monotonically from `53` in 2014 → `61` in 2015 → `77` in 2016 → `105` in 2017; `253` `CA-*` & `43` `US-*`)** with working side-by-side customer & regional scorecards.
+
+***Q&A**
+6. Which SKUs are high-revenue, high-margin "Stars" vs. high-revenue "Margin Leaks"? (Answered via Sales & Profit Median Quadrant lines.)
+7. How do Top-2 vs. Bottom-2 sub-categories (Labels, Fasteners under 0.5% share) shift across Regions and Years?
+8. Which states cross the 100+ customer threshold (Developing at 1.3× goal vs. Emerging volume-adjusted targets) for expansion planning?
+9. How do vendor unit item costs compare across 11 product categories when blending procurement (Access) and customer (Excel) tables?
+
 
 ### 🛠️ Engineering Fixes & QA Upgrades in `LEP2_Customer_Returns_Benchmarking_Consolidated.twbx`
 | Issue in Original Files | Technical Fix Implemented | Business Impact |
@@ -71,9 +80,7 @@
 
 ---
 
-## 📈 Hub 3 (LEP 3): Executive Sales Command Center, Forecasting & Dual-Region Scorecard
-
-![LEP 3 Consolidated Dashboard](/home/sattikm/.gemini/antigravity/brain/098305eb-79cf-49c1-86d9-13e198e4a676/lep3_executive_sales_forecast_consolidated.png)
+## 📈 Hub 3 (LEP 3): 📈 Executive Sales, Regional Benchmarking & Forecasting (Sales Command Center + East vs. Central Flagship)
 
 ### 📖 Story
 - **Challenge:** CEO **Natalie Mounier** needed a quarterly Board of Directors executive view covering state profitability, category/sub-category margin balance, forward monthly revenue forecasting, multi-region head-to-head benchmarking, and global demographic context.
@@ -81,6 +88,12 @@
   1. **Page 1 (`LEP 3 - Executive Sales & Forecasting`):** State Profit map, `Region and State analysis` (`Sales`, `Profit`, `Profit Ratio`), `Sales and Profit by Subcategory` dual-axis view, `Monthly Sales trend (R^2 & p value)` (`auto-season` forecast with `95%` confidence band + average reference line), and `Sales by Sub-Category (Grouping, set, alias)`, connected via interactive `Action_Exec_Highlight` brushing.
   2. **Page 2 (`LEP 3B - Dual-Region Scorecard (South vs West)`):** Contrasts **Primary (`South`)** vs. **Secondary (`West`)** KPIs (`Avg Sales`, `Profit Ratio`, `Returns`), State maps, and Quarterly Sales trends—directly complementing Flagship `East` vs. `Central` (`$678,781` vs. `$501,240`, `+35.4%`).
   3. **Page 3 (`LEP 3C - Global Demographic Clustering`):** Isolates the bonus `World_Indicators` K-Means `[Country (clusters)]` & `Tourism Per Capita = SUM([Tourism Outbound])/SUM([Population Total])` view cleanly away from retail P&L sheets.
+
+**Q&A**
+10. Are returns escalating year-over-year, and which Regional Managers/States face the highest return-to-profit drag? (Returns nearly doubled from 53 in 2014 to 105 in 2017 across 296 audited orders.)
+11. How concentrated are repeat purchases ({FIXED Customer: COUNTD(Order)}), and which accounts return ≥50% of orders? (With analyst guardrails against 1/1 = 100% small-sample bias.)
+12. How do any two U.S. regions compare dynamically head-to-head when executives switch region parameters live?
+13. In local store operations (Chicago 6M), which of the 12 Product Codes (HHC–PC) sustain cumulative revenue share across Jan–Jun?
 
 ### 🛠️ Engineering Fixes & QA Upgrades in `LEP3_Executive_Sales_Forecast_Consolidated.twbx`
 | Issue in Original Files | Technical Fix Implemented | Business Impact |
@@ -95,9 +108,7 @@
 
 ---
 
-## 🏪 Hub 4 (Standalone): Chicago 6-Month Store Pantry Scorecard & Portfolio Map
-
-![Chicago 6M Store Scorecard & 11-Workbook Consolidation Map](/home/sattikm/.gemini/antigravity/brain/098305eb-79cf-49c1-86d9-13e198e4a676/chicago_6m_portfolio_consolidated.png)
+## 🏪 Hub 4 (in case treated as Standalone): Chicago 6-Month Store Pantry Scorecard & Portfolio Map
 
 - **Workbook:** [`Chicago_6M_Retail_Polished.twbx`](./Chicago_6M_Retail_Polished.twbx) (8 sheets → **2 Dark-Slate Dashboards**)
 - **Scope:** Local store category revenue & cumulative Pareto mix across `12` verified Product Codes (`HHC`, `FH`, `BFI`, `FR`, `TAC`, `PS`, `BC`, `SN`, `HS`, `SSS`, `TAF`, `PC`) and 6 monthly tabs (`JAN` through `JUN`).
