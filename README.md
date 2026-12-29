@@ -3,6 +3,8 @@
 > **Role:** Associate Business Analyst / Insight Analyst  
 > **Architecture:** 11 Source Tableau Workbooks → **4 Verified Consolidated `.twbx` Suites**  
 > **Zero-Error Guarantee:** Every consolidated `.twbx` passes strict ZIP integrity, Tableau 18.1 XML schema (`D2E8DA72`-free), `ns0:` namespace hygiene, parent-child corpus validation, and edge-to-edge `layout-flow` (`sizing-mode="automatic"`) checks.
+**Case study for:** Hearthstone Supply Co.
+**Company Brief:** a mid-market B2B/B2C workspace and office-outfitting supplier handling furniture, technology, and everyday supplies across four US regions—and consolidated 11 disconnected Tableau views into a unified 4-Hub Decision Suite.
 
 ---
 <!-- BI, Data & Analytics -->
@@ -170,5 +172,17 @@ Workbook: Chicago_6M_Retail_Polished.twbx (8 sheets • 2 dashboards • 1 .hype
 Snapshot: chicago_6m_portfolio_consolidated.png
 
 
+TL:DR
+Most retail dashboards are built to make leadership feel good about top-line growth. The good ones make leadership slightly uncomfortable before the quarter closes.
 
+I recently audited a representative 4-year transactional sample extract from Hearthstone Supply Co.(a mid-market B2B/B2C workspace and office-outfitting supplier handling furniture, technology, and everyday supplies across four US regions), and consolidated into a unified Decision Suite.
+At the headline level, the business looked healthy (12.5% blended margin). The real story started when I fixed the silent logic bugs hiding inside the workbooks and looked at what was actually driving the P&L:
+Growth without pricing discipline is just margin erosion. In the flagship $1.18M East vs. Central benchmark, East ($678.8K) leads Central ($501.2K) with a +13.6% higher average order value ($484 vs. $427) and nearly double the profit margin (13.5% vs. 7.9%). The gap isn’t demand—Central is discounting an average of 24% vs. East’s 14.5%.
+A few bad actors drag the entire portfolio. Fixing a cumulative running-total map distortion exposed Texas, Ohio, Pennsylvania, and Illinois losing $70.9K combined on 32%–39% average discounts. With ~50% of revenue concentrated in the Top-4 categories, re-scoping broken threshold sets ([Customer] → [State]), layering median sales/profit quadrants, and blending MS Access + Excel vendor costing across 11 categories isolated exactly which SKUs (Tables and Bookcases) are underwater.
+Return drag is quietly accelerating. Auditing 296 returned orders uncovered a ~2× jump in annual returns over the 4-year window—putting $180.5K in booked sales at risk, with nearly 60% concentrated in the West region alone. I paired that attribution with regional manager accountability, a monthly 95% CI forecast, and a 6-month Jan–Jun store Pareto view to pinpoint where to intervene first.
+For a CFO, headline revenue without return-adjusted margin is fiction. For a VP of Sales, it’s a clear case to cap discretionary discounting in Central and kill loss-leading promo tiers on Tables. For Regional Ops, it’s a single territory to audit before chasing next year’s quota.
+Pretty charts are easy to publish. Finding the leak inside a messy extract before the board meeting is the actual job.
+🔗 Explore the Suite & audit notes: https://me-l.co/wrf9jb2b
+In your experience, what’s harder to fix—a bad pricing policy everyone knows about, or a silent calculation bug nobody caught until the review?
+#BusinessAnalysis #DataAnalytics #Tableau #BusinessIntelligence #RetailAnalytics #PricingStrategy
 
