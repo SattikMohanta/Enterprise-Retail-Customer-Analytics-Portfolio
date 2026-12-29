@@ -9,7 +9,25 @@
 **Company Brief:** a mid-market B2B/B2C workspace and office-outfitting supplier handling furniture, technology, and everyday supplies across four US regions—and consolidated 11 disconnected Tableau views into a unified 4-Hub Decision Suite.
 
 ---
-<!-- BI, Data & Analytics -->
+
+**TL;DR**
+
+Most retail dashboards are built to make leadership feel good about top-line growth. The good ones make leadership slightly uncomfortable before the quarter closes.
+
+I recently audited a representative 4-year transactional sample extract from Hearthstone Supply Co.(a mid-market B2B/B2C workspace and office-outfitting supplier handling furniture, technology, and everyday supplies across four US regions), and consolidated into a unified Decision Suite.
+At the headline level, the business looked healthy (12.5% blended margin). The real story started when I fixed the silent logic bugs hiding inside the workbooks and looked at what was actually driving the P&L:
+
+Growth without pricing discipline is just margin erosion. In the flagship $1.18M East vs. Central benchmark, East ($678.8K) leads Central ($501.2K) with a +13.6% higher average order value ($484 vs. $427) and nearly double the profit margin (13.5% vs. 7.9%). The gap isn’t demand—Central is discounting an average of 24% vs. East’s 14.5%.
+
+A few bad actors drag the entire portfolio. Fixing a cumulative running-total map distortion exposed Texas, Ohio, Pennsylvania, and Illinois losing $70.9K combined on 32%–39% average discounts. With ~50% of revenue concentrated in the Top-4 categories, re-scoping broken threshold sets ([Customer] → [State]), layering median sales/profit quadrants, and blending MS Access + Excel vendor costing across 11 categories isolated exactly which SKUs (Tables and Bookcases) are underwater.
+
+Return drag is quietly accelerating. Auditing 296 returned orders uncovered a ~2× jump in annual returns over the 4-year window—putting $180.5K in booked sales at risk, with nearly 60% concentrated in the West region alone. I paired that attribution with regional manager accountability, a monthly 95% CI forecast, and a 6-month Jan–Jun store Pareto view to pinpoint where to intervene first.
+
+For a CFO, headline revenue without return-adjusted margin is fiction. For a VP of Sales, it’s a clear case to cap discretionary discounting in Central and kill loss-leading promo tiers on Tables. For Regional Ops, it’s a single territory to audit before chasing next year’s quota.
+Pretty charts are easy to publish. Finding the leak inside a messy extract before the board meeting is the actual job.
+
+**In your experience, what’s harder to fix—a bad pricing policy everyone knows about, or a silent calculation bug nobody caught until the review?**
+---
 ![Tableau](https://img.shields.io/badge/Tableau-Desktop%20%26%20Public-E97627?style=for-the-badge&logo=tableau&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%26%20Star%20Schema-F2C811?style=for-the-badge)
 ![SQL](https://img.shields.io/badge/SQL-Data%20Modeling%20%26%20KPIs-336791?style=for-the-badge)
@@ -17,17 +35,6 @@
 ![Excel](https://img.shields.io/badge/Excel-VLOOKUP%20%7C%20Pivot%20%7C%20Slicers-217346?style=for-the-badge)
 ![Modeling](https://img.shields.io/badge/Modeling-UML%20%7C%20ER%20%7C%20DFD%20%7C%20BPMN-1E293B?style=for-the-badge)
 
-## 🔗 Portfolio Hub Navigation (Interlinked Repositories & Tracks)
-
-| Hub | Focus & Executive Stakeholder | Consolidated Tableau Deliverable | Visual Snapshot | Source Workbooks Merged |
-| :--- | :--- | :--- | :--- | :--- |
-| **[Repo 0: Flagship Scorecard](./README.md)** | **Regional Sales & Category Mix (`East` vs. `Central`)**<br>Quarterly Board Review | [`Tableau_Project_Sattik_Mohanta_Final_cut.twbx`](./Tableau_Project_Sattik_Mohanta_Final_cut.twbx)<br>[White Theme Variant](./Tableau_Project_Sattik_Mohanta_White_Refined.twbx) | [consolidated_dashboard_snapshot.png](./consolidated_dashboard_snapshot.png) | `Comparison of Region Based on Sales.twbx` |
-| **[Hub 1: LEP 1](#-hub-1-lep-1--product-pricing-dynamic-parameter-explorer--cross-db-blend)** | **Product Pricing, Margin Mix & Cross-DB Blend**<br>*Mike Goodman, Head of Product Management* | [`LEP1_Product_Pricing_Dynamic_Consolidated.twbx`](./LEP1_Product_Pricing_Dynamic_Consolidated.twbx) | [lep1_product_pricing_consolidated.png](./lep1_product_pricing_consolidated.png) | `Product Analysis & Customer Analysis (Multi-Sheet Lab).twbx` • `Sub Category Analysis.twbx` • `Dynamic Dimension & Measures.twbx` • `Standalone Module--Cross-DB Data Blending (Complements Pricing).twbx` |
-| **[Hub 2: LEP 2](#-hub-2-lep-2--customer-economics-return-risk-audit--parameter-benchmarking)** | **Customer Economics, Returns & Manager Audit**<br>*Head of Sales* | [`LEP2_Customer_Returns_Benchmarking_Consolidated.twbx`](./LEP2_Customer_Returns_Benchmarking_Consolidated.twbx) | [lep2_customer_returns_consolidated.png](./lep2_customer_returns_consolidated.png) | `Regional Returns & Manager Audit.twbx` • `Product Analysis & Customer Analysis (Multi-Sheet Lab).twbx` (Customer views) • `Sales Dashboard (Forecasting) + (Sets).twbx` (`FILTER `) • `Customer Analysis (Regional Benchmarking).twbx` |
-| **[Hub 3: LEP 3](#-hub-3-lep-3--executive-sales-command-center-forecasting--dual-region-scorecard)** | **Executive Sales, Forecasting & Clustering**<br>*Natalie Mounier, CEO* | [`LEP3_Executive_Sales_Forecast_Consolidated.twbx`](./LEP3_Executive_Sales_Forecast_Consolidated.twbx) | [lep3_executive_sales_forecast_consolidated.png](./lep3_executive_sales_forecast_consolidated.png) | `Sales Dashboard (Core Match) + Bonus Clustering Lab.twbx` • `Sales Dashboard (Forecasting) + (Sets).twbx` • `Customer Analysis (Dual-Region Executive View).twbx` |
-| **[Hub 4: Standalone](#-hub-4-standalone-module--chicago-6-month-store-pantry-scorecard)** | **Local Store 6-Month Category Mix (Jan–Jun)**<br>Regional Store Operations | [`Chicago_6M_Retail_Polished.twbx`](./Chicago_6M_Retail_Polished.twbx) | [chicago_6m_portfolio_consolidated.png](./chicago_6m_portfolio_consolidated.png) | `Sales for Chicago for last six months.twbx` |
-
----
 
 ## 🎯 Hub 1 (LEP 1): 📦 Product Pricing, Margin Mix & Cross-DB Costing (Product Studio + Dynamic Explorer)
 
@@ -168,6 +175,19 @@ Workbook: Chicago_6M_Retail_Polished.twbx (8 sheets • 2 dashboards • 1 .hype
 Snapshot: chicago_6m_portfolio_consolidated.png
 
 
+---
+
+## 🔗 Portfolio Hub Navigation (Interlinked Repositories & Tracks)
+
+| Hub | Focus & Executive Stakeholder | Consolidated Tableau Deliverable | Visual Snapshot | Source Workbooks Merged |
+| :--- | :--- | :--- | :--- | :--- |
+| **[Repo 0: Flagship Scorecard](./README.md)** | **Regional Sales & Category Mix (`East` vs. `Central`)**<br>Quarterly Board Review | [`Tableau_Project_Sattik_Mohanta_Final_cut.twbx`](./Tableau_Project_Sattik_Mohanta_Final_cut.twbx)<br>[White Theme Variant](./Tableau_Project_Sattik_Mohanta_White_Refined.twbx) | [consolidated_dashboard_snapshot.png](./consolidated_dashboard_snapshot.png) | `Comparison of Region Based on Sales.twbx` |
+| **[Hub 1: LEP 1](#-hub-1-lep-1--product-pricing-dynamic-parameter-explorer--cross-db-blend)** | **Product Pricing, Margin Mix & Cross-DB Blend**<br>*Mike Goodman, Head of Product Management* | [`LEP1_Product_Pricing_Dynamic_Consolidated.twbx`](./LEP1_Product_Pricing_Dynamic_Consolidated.twbx) | [lep1_product_pricing_consolidated.png](./lep1_product_pricing_consolidated.png) | `Product Analysis & Customer Analysis (Multi-Sheet Lab).twbx` • `Sub Category Analysis.twbx` • `Dynamic Dimension & Measures.twbx` • `Standalone Module--Cross-DB Data Blending (Complements Pricing).twbx` |
+| **[Hub 2: LEP 2](#-hub-2-lep-2--customer-economics-return-risk-audit--parameter-benchmarking)** | **Customer Economics, Returns & Manager Audit**<br>*Head of Sales* | [`LEP2_Customer_Returns_Benchmarking_Consolidated.twbx`](./LEP2_Customer_Returns_Benchmarking_Consolidated.twbx) | [lep2_customer_returns_consolidated.png](./lep2_customer_returns_consolidated.png) | `Regional Returns & Manager Audit.twbx` • `Product Analysis & Customer Analysis (Multi-Sheet Lab).twbx` (Customer views) • `Sales Dashboard (Forecasting) + (Sets).twbx` (`FILTER `) • `Customer Analysis (Regional Benchmarking).twbx` |
+| **[Hub 3: LEP 3](#-hub-3-lep-3--executive-sales-command-center-forecasting--dual-region-scorecard)** | **Executive Sales, Forecasting & Clustering**<br>*Natalie Mounier, CEO* | [`LEP3_Executive_Sales_Forecast_Consolidated.twbx`](./LEP3_Executive_Sales_Forecast_Consolidated.twbx) | [lep3_executive_sales_forecast_consolidated.png](./lep3_executive_sales_forecast_consolidated.png) | `Sales Dashboard (Core Match) + Bonus Clustering Lab.twbx` • `Sales Dashboard (Forecasting) + (Sets).twbx` • `Customer Analysis (Dual-Region Executive View).twbx` |
+| **[Hub 4: Standalone](#-hub-4-standalone-module--chicago-6-month-store-pantry-scorecard)** | **Local Store 6-Month Category Mix (Jan–Jun)**<br>Regional Store Operations | [`Chicago_6M_Retail_Polished.twbx`](./Chicago_6M_Retail_Polished.twbx) | [chicago_6m_portfolio_consolidated.png](./chicago_6m_portfolio_consolidated.png) | `Sales for Chicago for last six months.twbx` |
+
+---
 
 
 
@@ -177,24 +197,4 @@ Snapshot: chicago_6m_portfolio_consolidated.png
 
 
 
-
-
-
-**TL:DR**
-
-Most retail dashboards are built to make leadership feel good about top-line growth. The good ones make leadership slightly uncomfortable before the quarter closes.
-
-I recently audited a representative 4-year transactional sample extract from Hearthstone Supply Co.(a mid-market B2B/B2C workspace and office-outfitting supplier handling furniture, technology, and everyday supplies across four US regions), and consolidated into a unified Decision Suite.
-At the headline level, the business looked healthy (12.5% blended margin). The real story started when I fixed the silent logic bugs hiding inside the workbooks and looked at what was actually driving the P&L:
-
-Growth without pricing discipline is just margin erosion. In the flagship $1.18M East vs. Central benchmark, East ($678.8K) leads Central ($501.2K) with a +13.6% higher average order value ($484 vs. $427) and nearly double the profit margin (13.5% vs. 7.9%). The gap isn’t demand—Central is discounting an average of 24% vs. East’s 14.5%.
-
-A few bad actors drag the entire portfolio. Fixing a cumulative running-total map distortion exposed Texas, Ohio, Pennsylvania, and Illinois losing $70.9K combined on 32%–39% average discounts. With ~50% of revenue concentrated in the Top-4 categories, re-scoping broken threshold sets ([Customer] → [State]), layering median sales/profit quadrants, and blending MS Access + Excel vendor costing across 11 categories isolated exactly which SKUs (Tables and Bookcases) are underwater.
-
-Return drag is quietly accelerating. Auditing 296 returned orders uncovered a ~2× jump in annual returns over the 4-year window—putting $180.5K in booked sales at risk, with nearly 60% concentrated in the West region alone. I paired that attribution with regional manager accountability, a monthly 95% CI forecast, and a 6-month Jan–Jun store Pareto view to pinpoint where to intervene first.
-
-For a CFO, headline revenue without return-adjusted margin is fiction. For a VP of Sales, it’s a clear case to cap discretionary discounting in Central and kill loss-leading promo tiers on Tables. For Regional Ops, it’s a single territory to audit before chasing next year’s quota.
-Pretty charts are easy to publish. Finding the leak inside a messy extract before the board meeting is the actual job.
-
-**In your experience, what’s harder to fix—a bad pricing policy everyone knows about, or a silent calculation bug nobody caught until the review?**
 
