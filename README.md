@@ -1,9 +1,11 @@
 # 📊 Enterprise Retail & Customer Analytics Portfolio — Consolidated Tableau Suite
 
-> **Role:** Associate Business Analyst / Insight Analyst  
-> **Architecture:** 11 Source Tableau Workbooks → **4 Verified Consolidated `.twbx` Suites**  
-> **Zero-Error Guarantee:** Every consolidated `.twbx` passes strict ZIP integrity, Tableau 18.1 XML schema (`D2E8DA72`-free), `ns0:` namespace hygiene, parent-child corpus validation, and edge-to-edge `layout-flow` (`sizing-mode="automatic"`) checks.
+> **Role:** Associate Business Analyst / Insight Analyst
+> 
+> **Architecture:** 11 Source Tableau Workbooks → **4 Verified Consolidated `.twbx` Suites**
+> 
 **Case study for:** Hearthstone Supply Co.
+
 **Company Brief:** a mid-market B2B/B2C workspace and office-outfitting supplier handling furniture, technology, and everyday supplies across four US regions—and consolidated 11 disconnected Tableau views into a unified 4-Hub Decision Suite.
 
 ---
