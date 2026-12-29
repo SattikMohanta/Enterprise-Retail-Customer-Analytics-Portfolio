@@ -17,7 +17,7 @@
 ![Excel](https://img.shields.io/badge/Excel-VLOOKUP%20%7C%20Pivot%20%7C%20Slicers-217346?style=for-the-badge)
 
 ---
-**TL;DR**
+## TL;DR
 
 Most retail dashboards are built to make leadership feel good about top-line growth. The good ones make leadership slightly uncomfortable before the quarter closes.
 
