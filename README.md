@@ -9,7 +9,14 @@
 **Company Brief:** a mid-market B2B/B2C workspace and office-outfitting supplier handling furniture, technology, and everyday supplies across four US regions—and consolidated 11 disconnected Tableau views into a unified 4-Hub Decision Suite.
 
 ---
+---
+![Tableau](https://img.shields.io/badge/Tableau-Desktop%20%26%20Public-E97627?style=for-the-badge&logo=tableau&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%26%20Star%20Schema-F2C811?style=for-the-badge)
+![SQL](https://img.shields.io/badge/SQL-Data%20Modeling%20%26%20KPIs-336791?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-Relational%20Schema-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-VLOOKUP%20%7C%20Pivot%20%7C%20Slicers-217346?style=for-the-badge)
 
+---
 **TL;DR**
 
 Most retail dashboards are built to make leadership feel good about top-line growth. The good ones make leadership slightly uncomfortable before the quarter closes.
@@ -30,12 +37,6 @@ Pretty charts are easy to publish. Finding the leak inside a messy extract befor
 
 #### In your experience, what’s harder to fix—a bad pricing policy everyone knows about, or a silent calculation bug nobody caught until the review?
 ---
-![Tableau](https://img.shields.io/badge/Tableau-Desktop%20%26%20Public-E97627?style=for-the-badge&logo=tableau&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%26%20Star%20Schema-F2C811?style=for-the-badge)
-![SQL](https://img.shields.io/badge/SQL-Data%20Modeling%20%26%20KPIs-336791?style=for-the-badge)
-![MySQL](https://img.shields.io/badge/MySQL-Relational%20Schema-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Excel](https://img.shields.io/badge/Excel-VLOOKUP%20%7C%20Pivot%20%7C%20Slicers-217346?style=for-the-badge)
-![Modeling](https://img.shields.io/badge/Modeling-UML%20%7C%20ER%20%7C%20DFD%20%7C%20BPMN-1E293B?style=for-the-badge)
 
 
 ## 🎯 Hub 1 (LEP 1): 📦 Product Pricing, Margin Mix & Cross-DB Costing (Product Studio + Dynamic Explorer)
