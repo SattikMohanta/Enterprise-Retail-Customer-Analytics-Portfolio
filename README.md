@@ -166,7 +166,8 @@ Workbook: Chicago_6M_Retail_Polished.twbx (8 sheets • 2 dashboards • 1 .hype
 Snapshot: chicago_6m_portfolio_consolidated.png
 
 
-**TL:DR
+**TL:DR**
+
 Most retail dashboards are built to make leadership feel good about top-line growth. The good ones make leadership slightly uncomfortable before the quarter closes.
 
 I recently audited a representative 4-year transactional sample extract from Hearthstone Supply Co.(a mid-market B2B/B2C workspace and office-outfitting supplier handling furniture, technology, and everyday supplies across four US regions), and consolidated into a unified Decision Suite.
