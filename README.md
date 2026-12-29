@@ -13,12 +13,6 @@
 ![SQL](https://img.shields.io/badge/SQL-Data%20Modeling%20%26%20KPIs-336791?style=for-the-badge)
 ![MySQL](https://img.shields.io/badge/MySQL-Relational%20Schema-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-VLOOKUP%20%7C%20Pivot%20%7C%20Slicers-217346?style=for-the-badge)
-
-<!-- Agile, Diagramming & BA Methodology -->
-![JIRA](https://img.shields.io/badge/JIRA-Epics%20%26%20User%20Stories-0052CC?style=for-the-badge&logo=jira&logoColor=white)
-![Miro](https://img.shields.io/badge/Miro-State%20%26%20Wireframes-FFD02F?style=for-the-badge&logo=miro&logoColor=black)
-![XMind](https://img.shields.io/badge/XMind-Fishbone%20Root%20Cause-E54D42?style=for-the-badge)
-![BABOK](https://img.shields.io/badge/Framework-BABOK%20%7C%20BACCM-0A66C2?style=for-the-badge)
 ![Modeling](https://img.shields.io/badge/Modeling-UML%20%7C%20ER%20%7C%20DFD%20%7C%20BPMN-1E293B?style=for-the-badge)
 
 ## 🔗 Portfolio Hub Navigation (Interlinked Repositories & Tracks)
