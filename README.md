@@ -166,6 +166,18 @@ Workbook: Chicago_6M_Retail_Polished.twbx (8 sheets • 2 dashboards • 1 .hype
 Snapshot: chicago_6m_portfolio_consolidated.png
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 **TL:DR**
 
 Most retail dashboards are built to make leadership feel good about top-line growth. The good ones make leadership slightly uncomfortable before the quarter closes.
@@ -182,5 +194,5 @@ Return drag is quietly accelerating. Auditing 296 returned orders uncovered a ~2
 For a CFO, headline revenue without return-adjusted margin is fiction. For a VP of Sales, it’s a clear case to cap discretionary discounting in Central and kill loss-leading promo tiers on Tables. For Regional Ops, it’s a single territory to audit before chasing next year’s quota.
 Pretty charts are easy to publish. Finding the leak inside a messy extract before the board meeting is the actual job.
 
-**In your experience, what’s harder to fix—a bad pricing policy everyone knows about, or a silent calculation bug nobody caught until the review?
+**In your experience, what’s harder to fix—a bad pricing policy everyone knows about, or a silent calculation bug nobody caught until the review?**
 
